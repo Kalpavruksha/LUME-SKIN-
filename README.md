@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://images.pexels.com/photos/3762402/pexels-photo-3762402.jpeg?auto=compress&cs=tinysrgb&w=1200&h=400&fit=crop" alt="LUMÉ SKIN Banner" style="border-radius: 12px; margin-bottom: 24px;" />
+  <img  src="https://images.pexels.com/photos/3762402/pexels-photo-3762402.jpeg?auto=compress&cs=tinysrgb&w=1200&h=400&fit=crop" alt="LUMÉ SKIN Banner" style="border-radius: 12px; margin-bottom: 24px;" />
 
   <h1>✨ LUMÉ SKIN</h1>
   <p><strong>Science-backed, cruelty-free premium skincare storefront.</strong></p>
