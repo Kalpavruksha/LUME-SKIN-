@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { DottedSurface } from "@/components/ui/dotted-surface";
 
 export const metadata: Metadata = {
     title: "About Us",
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
     return (
-        <div style={{ background: "var(--color-obsidian)", minHeight: "100vh" }}>
+        <div style={{ background: "var(--color-obsidian)", minHeight: "100vh" }} className="relative isolate overflow-hidden">
+            <DottedSurface className="opacity-50 pointer-events-none" />
             {/* Hero */}
             <div style={{ position: "relative", height: 420, overflow: "hidden" }}>
                 <img src="https://images.pexels.com/photos/3762402/pexels-photo-3762402.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="LUMÉ SKIN About" style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.35 }} />
@@ -23,19 +25,19 @@ export default function AboutPage() {
                 </div>
             </div>
 
-            <div className="container-lume" style={{ padding: "80px 24px" }}>
+            <div className="container-lume px-4 py-12 md:py-20">
                 {/* Mission */}
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center", marginBottom: 100 }}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-center mb-16 md:mb-24">
                     <div>
                         <p style={{ fontFamily: "var(--font-label)", fontSize: 11, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--color-rose-gold)", marginBottom: 16 }}>Our Mission</p>
-                        <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 300, lineHeight: 1.2, marginBottom: 24 }}>
+                        <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 300, lineHeight: 1.2, marginBottom: 24, color: "var(--color-cream)" }}>
                             We believe great skin shouldn&apos;t require a chemistry degree.
                         </h2>
                         <div className="divider-gold" />
-                        <p style={{ fontFamily: "var(--font-body)", fontSize: 16, lineHeight: 1.85, color: "rgba(245,240,232,0.72)", marginTop: 24, marginBottom: 20 }}>
+                        <p style={{ fontFamily: "var(--font-body)", fontSize: 16, lineHeight: 1.85, color: "color-mix(in srgb, var(--color-cream) 70%, transparent)", marginTop: 24, marginBottom: 20 }}>
                             LUMÉ SKIN was founded in 2023 by a team of dermatologists, cosmetic chemists, and clean beauty advocates who were tired of overpromising products that underdelivered.
                         </p>
-                        <p style={{ fontFamily: "var(--font-body)", fontSize: 16, lineHeight: 1.85, color: "rgba(245,240,232,0.72)" }}>
+                        <p style={{ fontFamily: "var(--font-body)", fontSize: 16, lineHeight: 1.85, color: "color-mix(in srgb, var(--color-cream) 70%, transparent)" }}>
                             We set out to build a brand where every formula is backed by peer-reviewed science, every ingredient is there for a reason, and every product is accessible without sacrificing quality. The result is LUMÉ SKIN — premium, clean, clinically-proven skincare for everyone who wants real results.
                         </p>
                     </div>
@@ -49,13 +51,13 @@ export default function AboutPage() {
                 </div>
 
                 {/* Values */}
-                <div style={{ marginBottom: 100 }}>
-                    <div style={{ textAlign: "center", marginBottom: 60 }}>
+                <div className="mb-16 md:mb-24">
+                    <div className="text-center mb-10 md:mb-16">
                         <p style={{ fontFamily: "var(--font-label)", fontSize: 11, letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--color-rose-gold)", marginBottom: 14 }}>What We Stand For</p>
-                        <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 300 }}>Our Values</h2>
+                        <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 300, color: "var(--color-cream)" }}>Our Values</h2>
                         <div className="divider-gold" style={{ margin: "18px auto 0" }} />
                     </div>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                         {[
                             { title: "Science First", icon: "🔬", desc: "Every formula is developed with cosmetic chemists and validated through independent clinical trials. We don't guess — we prove." },
                             { title: "Radical Transparency", icon: "🌿", desc: "We share every ingredient, every concentration, every sourcing decision. You deserve to know exactly what goes on your skin." },
@@ -74,7 +76,7 @@ export default function AboutPage() {
                 </div>
 
                 {/* Stats */}
-                <div style={{ background: "var(--color-obsidian-surface)", border: "1px solid var(--color-border)", padding: "60px 40px", display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20, textAlign: "center" }}>
+                <div className="bg-[var(--color-obsidian-surface)] border border-[var(--color-border)] p-10 md:p-14 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-5 text-center">
                     {[
                         { num: "28K+", label: "Happy Customers" },
                         { num: "98%", label: "See Results in 30 Days" },
@@ -82,8 +84,8 @@ export default function AboutPage() {
                         { num: "8", label: "Award-Winning Products" },
                     ].map((stat, i) => (
                         <div key={i}>
-                            <p style={{ fontFamily: "var(--font-heading)", fontSize: 52, fontWeight: 300, color: "var(--color-rose-gold)", lineHeight: 1 }}>{stat.num}</p>
-                            <p style={{ fontFamily: "var(--font-label)", fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-muted)", marginTop: 8 }}>{stat.label}</p>
+                            <p style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(36px, 5vw, 52px)", fontWeight: 300, color: "var(--color-rose-gold)", lineHeight: 1 }}>{stat.num}</p>
+                            <p style={{ fontFamily: "var(--font-label)", fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-muted)", marginTop: 8 }}>{stat.label}</p>
                         </div>
                     ))}
                 </div>

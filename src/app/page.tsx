@@ -1,5 +1,7 @@
 import React from "react";
 import HeroSection from "@/components/home/HeroSection";
+import ProductScrollShowcase from "@/components/home/ProductScrollShowcase";
+import LampShowcase from "@/components/home/LampShowcase";
 import TrustBar from "@/components/home/TrustBar";
 import Marquee from "@/components/home/Marquee";
 import FeaturedCollections from "@/components/home/FeaturedCollections";
@@ -22,6 +24,8 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <ProductScrollShowcase />
+      <LampShowcase />
       <TrustBar />
       <Marquee />
       <FeaturedCollections />

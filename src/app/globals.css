@@ -54,19 +54,6 @@
   --shadow-rose: 0 8px 32px rgba(160, 112, 74, 0.18);
 }
 
-/* Hero always stays dark regardless of theme */
-[data-theme="light"] #hero,
-[data-theme="light"] .section-always-dark {
-  --color-obsidian: #030303;
-  --color-obsidian-light: #0f0f0f;
-  --color-obsidian-surface: #161616;
-  --color-cream: #f5f0e8;
-  --color-cream-dark: #e8e1d4;
-  --color-rose-gold: #c9956c;
-  --color-rose-gold-light: #d4b896;
-  --color-muted: #707070;
-  --color-border: #252525;
-}
 
 /* Tailwind config */
 @theme {
@@ -485,6 +472,7 @@ img, video { max-width: 100%; display: block; }
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -492,6 +480,7 @@ img, video { max-width: 100%; display: block; }
 .line-clamp-3 {
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -749,10 +738,7 @@ a, button, [data-cursor], label, select { cursor: none !important; }
   /* Two-column -> one column */
   .grid-2-mobile-1 { grid-template-columns: 1fr !important; }
 
-  /* About page grid */
-  #about-mission-grid { grid-template-columns: 1fr !important; }
-  #about-values-grid  { grid-template-columns: 1fr !important; }
-  #about-stats-grid   { grid-template-columns: repeat(2, 1fr) !important; }
+  /* About page grid — handled by tailwind classes now */
 
   /* Ingredient story */
   #ingredients .container-lume > div { grid-template-columns: 1fr !important; }
@@ -784,9 +770,7 @@ a, button, [data-cursor], label, select { cursor: none !important; }
   /* Contact grid */
   #contact-grid { grid-template-columns: 1fr !important; }
 
-  /* Hero */
-  #hero > div.container-lume { grid-template-columns: 1fr !important; }
-  #hero > div.container-lume > div:last-child { display: none !important; }
+  /* Hero — handled by tailwind classes or responsive components */
 
   /* Newsletter form */
   #newsletter-form { flex-direction: column !important; }

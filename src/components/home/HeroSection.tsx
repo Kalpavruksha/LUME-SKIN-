@@ -67,7 +67,7 @@ export default function HeroSection() {
                 display: "flex",
                 alignItems: "center",
                 overflow: "hidden",
-                background: "#030303",
+                background: "var(--color-obsidian)",
             }}
         >
             {/* Gradient mesh background (like notiv.in / liwacoffee) */}
@@ -91,9 +91,9 @@ export default function HeroSection() {
             {/* Dark gradient overlay */}
             <div style={{
                 position: "absolute", inset: 0, zIndex: 0,
-                background: "linear-gradient(105deg, rgba(3,3,3,1) 0%, rgba(3,3,3,0.85) 55%, rgba(3,3,3,0.4) 100%)",
+                background: "linear-gradient(105deg, var(--color-obsidian) 0%, color-mix(in srgb, var(--color-obsidian) 85%, transparent) 55%, color-mix(in srgb, var(--color-obsidian) 40%, transparent) 100%)",
             }} />
-            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "25%", zIndex: 0, background: "linear-gradient(to top, #030303, transparent)" }} />
+            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "25%", zIndex: 0, background: "linear-gradient(to top, var(--color-obsidian), transparent)" }} />
 
             {/* Three.js Particles */}
             <div style={{ position: "absolute", inset: 0, zIndex: 1 }}>
@@ -108,15 +108,7 @@ export default function HeroSection() {
 
             {/* ===== TWO-COLUMN GRID layout ===== */}
             <div
-                className="container-lume"
-                style={{
-                    position: "relative", zIndex: 3,
-                    paddingTop: 100, paddingBottom: 100,
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gap: 60,
-                    alignItems: "center",
-                }}
+                className="container-lume relative z-[3] py-24 lg:py-32 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center"
             >
                 {/* LEFT: Text content */}
                 <div>
@@ -163,7 +155,7 @@ export default function HeroSection() {
                         fontFamily: "var(--font-body)",
                         fontSize: "clamp(15px, 1.6vw, 17px)",
                         lineHeight: 1.85,
-                        color: "rgba(245,240,232,0.6)",
+                        color: "color-mix(in srgb, var(--color-cream) 70%, transparent)",
                         maxWidth: 440,
                         marginBottom: 44,
                         animation: "fadeIn 0.8s ease 0.5s both",
@@ -188,16 +180,11 @@ export default function HeroSection() {
                     </div>
 
                     {/* Stats */}
-                    <div style={{
-                        display: "grid", gridTemplateColumns: "repeat(4, 1fr)",
-                        border: "1px solid rgba(245,240,232,0.08)",
-                        maxWidth: 460,
-                        animation: "fadeIn 0.8s ease 0.9s both",
-                    }}>
+                    <div className="grid grid-cols-2 md:grid-cols-4 border border-[var(--color-border)] max-w-full md:max-w-[460px] opacity-0 animate-[fadeIn_0.8s_ease_0.9s_forwards]">
                         {stats.map((s, i) => (
-                            <div key={i} style={{ padding: "16px 12px", textAlign: "center", borderRight: i < 3 ? "1px solid rgba(245,240,232,0.08)" : "none" }}>
+                            <div key={i} className={`p-4 text-center ${i % 2 === 0 ? 'border-r' : 'md:border-r'} ${i < 2 ? 'border-b md:border-b-0' : ''} border-[var(--color-border)]`}>
                                 <p style={{ fontFamily: "var(--font-heading)", fontSize: 22, fontWeight: 300, color: "var(--color-rose-gold)", lineHeight: 1 }}>{s.num}</p>
-                                <p style={{ fontFamily: "var(--font-label)", fontSize: 8, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--color-muted)", marginTop: 5 }}>{s.label}</p>
+                                <p style={{ fontFamily: "var(--font-label)", fontSize: 8, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-muted)", marginTop: 5 }}>{s.label}</p>
                             </div>
                         ))}
                     </div>
@@ -222,7 +209,7 @@ export default function HeroSection() {
                             <source src="https://videos.pexels.com/video-files/3765143/3765143-hd_1280_720_25fps.mp4" type="video/mp4" />
                         </video>
                         {/* Dark overlay */}
-                        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(3,3,3,0.75) 0%, transparent 50%)" }} />
+                        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, color-mix(in srgb, var(--color-obsidian) 75%, transparent) 0%, transparent 50%)" }} />
                         {/* Scan lines */}
                         <div style={{
                             position: "absolute", inset: 0,
@@ -231,7 +218,7 @@ export default function HeroSection() {
                         }} />
                         {/* Price tag */}
                         <div style={{ position: "absolute", bottom: 24, left: 24, right: 24 }}>
-                            <div style={{ background: "rgba(3,3,3,0.85)", backdropFilter: "blur(16px)", border: "1px solid rgba(201,149,108,0.3)", padding: "16px 20px" }}>
+                            <div style={{ background: "color-mix(in srgb, var(--color-obsidian) 85%, transparent)", backdropFilter: "blur(16px)", border: "1px solid var(--color-border)", padding: "16px 20px" }}>
                                 <p style={{ fontFamily: "var(--font-label)", fontSize: 9, letterSpacing: "0.2em", textTransform: "uppercase" as const, color: "var(--color-rose-gold)", marginBottom: 4 }}>✦ Bestseller · #1 Rated</p>
                                 <p style={{ fontFamily: "var(--font-heading)", fontSize: 20, fontWeight: 400, color: "var(--color-cream)" }}>Vitamin C Serum</p>
                                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 8 }}>
@@ -260,8 +247,8 @@ export default function HeroSection() {
                     {/* Floating review card */}
                     <div style={{
                         position: "absolute", bottom: -20, left: -20,
-                        background: "rgba(10,10,10,0.9)", backdropFilter: "blur(20px)",
-                        border: "1px solid rgba(245,240,232,0.1)",
+                        background: "color-mix(in srgb, var(--color-obsidian-surface) 90%, transparent)", backdropFilter: "blur(20px)",
+                        border: "1px solid var(--color-border)",
                         padding: "16px 20px", minWidth: 200,
                         animation: "float 4s ease-in-out 1s infinite",
                     }}>
@@ -271,7 +258,7 @@ export default function HeroSection() {
                             </div>
                             <span style={{ fontFamily: "var(--font-label)", fontSize: 10, color: "var(--color-muted)" }}>2,847 reviews</span>
                         </div>
-                        <p style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "rgba(245,240,232,0.7)", lineHeight: 1.5, fontStyle: "italic" }}>
+                        <p style={{ fontFamily: "var(--font-body)", fontSize: 12, color: "color-mix(in srgb, var(--color-cream) 70%, transparent)", lineHeight: 1.5, fontStyle: "italic" }}>
                             &ldquo;My skin transformed in 3 weeks!&rdquo;
                         </p>
                         <p style={{ fontFamily: "var(--font-label)", fontSize: 10, color: "var(--color-rose-gold)", marginTop: 6 }}>— Sarah M. ✓ Verified</p>
@@ -286,16 +273,13 @@ export default function HeroSection() {
                 display: "flex", flexDirection: "column" as const, alignItems: "center", gap: 8,
                 zIndex: 4, animation: "float 2.5s ease-in-out infinite",
             }}>
-                <span style={{ fontFamily: "var(--font-label)", fontSize: 9, letterSpacing: "0.3em", textTransform: "uppercase" as const, color: "rgba(245,240,232,0.25)" }}>Scroll</span>
-                <div style={{ width: 1, height: 44, background: "linear-gradient(to bottom, rgba(201,149,108,0.5), transparent)" }} />
+                <span style={{ fontFamily: "var(--font-label)", fontSize: 9, letterSpacing: "0.3em", textTransform: "uppercase" as const, color: "var(--color-muted)" }}>Scroll</span>
+                <div style={{ width: 1, height: 44, background: "linear-gradient(to bottom, var(--color-rose-gold), transparent)" }} />
             </div>
 
             <style>{`
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        @media(max-width: 900px) {
-          #hero > div.container-lume { grid-template-columns: 1fr !important; }
-          #hero > div.container-lume > div:last-child { display: none !important; }
-        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
       `}</style>
         </section>
     );
